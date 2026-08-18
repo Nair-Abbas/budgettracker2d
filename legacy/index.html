@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0B1D3A">
+    <title>Budget Tracker | Midnight</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2534/2534204.png">
+
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body data-theme="dark">
+
+<div class="app-container">
+    <header class="header">
+        <div class="header-top">
+            <div class="brand">
+                <span class="material-icons brand-icon">account_balance</span>
+                <h1>Budget Tracker</h1>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn interactive" id="theme-toggle-btn">
+                    <span class="material-icons" id="theme-icon">dark_mode</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="card glass-card balance-card">
+            <div class="balance-label">Total System Balance</div>
+            <div class="balance-amount" id="display-balance">Rs 0</div>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Allocated Budget</span>
+                    <span class="stat-value text-teal" id="display-budget">Rs 0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Total Spent</span>
+                    <span class="stat-value text-muted-value" id="display-spent">Rs 0</span>
+                </div>
+            </div>
+            
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- VIEW 1: DASHBOARD (Logs) -->
+        <div class="view active" id="dashboard">
+            <div class="section-header">
+                <h3 class="section-title">Recent Transactions</h3>
+            </div>
+            <div id="expenses-list" class="list-container"></div>
+        </div>
+
+        <!-- VIEW 2: CALENDAR -->
+        <div class="view" id="calendar">
+            <div class="card glass-card">
+                <div class="calendar-header">
+                    <div class="calendar-title" id="month-year">Month Year</div>
+                    <div class="calendar-nav">
+                        <button class="icon-btn interactive" id="prev-month-btn"><span class="material-icons">chevron_left</span></button>
+                        <button class="icon-btn interactive" id="next-month-btn"><span class="material-icons">chevron_right</span></button>
+                    </div>
+                </div>
+                <div class="calendar-weekdays">
+                    <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+                </div>
+                <div class="calendar-grid" id="calendar-days"></div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: ANALYTICS (Charts) -->
+        <div class="view" id="analytics">
+            <div class="card glass-card">
+                <h3 class="section-title">Budget Overview</h3>
+                <div class="analytics-summary">
+                    <div class="analytics-box">
+                        <span class="analytics-label">Total Budget</span>
+                        <span class="analytics-val text-teal" id="scan-budget">Rs 0</span>
+                    </div>
+                    <div class="analytics-box">
+                        <span class="analytics-label">Total Used</span>
+                        <span class="analytics-val text-danger" id="scan-spent">Rs 0</span>
+                    </div>
+                </div>
+                <div class="progress-track mt-3">
+                    <div id="scan-progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="card glass-card chart-card mt-3">
+                <h3 class="section-title">Expense Breakdown</h3>
+                <div class="chart-container">
+                    <canvas id="expense-chart"></canvas>
+                </div>
+                <div id="chart-legend" class="category-legend"></div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: SETTINGS -->
+        <div class="view" id="settings">
+            <h3 class="section-title">Account Configuration</h3>
+            
+            <div class="setting-item interactive" onclick="openModal('budgetModal')">
+                <div class="setting-info">
+                    <span class="setting-title">Update Budget</span>
+                    <span class="setting-desc" id="settings-budget">Not set</span>
+                </div>
+                <span class="material-icons text-teal">edit</span>
+            </div>
+
+            <div class="setting-item interactive" onclick="openModal('currencyModal')">
+                <div class="setting-info">
+                    <span class="setting-title">Currency Symbol</span>
+                    <span class="setting-desc" id="settings-currency">Rs PKR</span>
+                </div>
+                <span class="material-icons text-teal">language</span>
+            </div>
+
+            <div class="setting-item interactive danger-item" onclick="resetData()">
+                <div class="setting-info">
+                    <span class="setting-title">Purge Local Data</span>
+                    <span class="setting-desc">Permanently wipe all records on device</span>
+                </div>
+                <span class="material-icons">delete_forever</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <div class="nav-item interactive active" onclick="switchTab('dashboard', event)">
+            <span class="material-icons">receipt_long</span>
+            <span>Logs</span>
+        </div>
+        <div class="nav-item interactive" onclick="switchTab('calendar', event)">
+            <span class="material-icons">calendar_month</span>
+            <span>Time</span>
+        </div>
+        <div class="nav-item interactive" onclick="switchTab('analytics', event)">
+            <span class="material-icons">pie_chart</span>
+            <span>Scan</span>
+        </div>
+        <div class="nav-item interactive" onclick="switchTab('settings', event)">
+            <span class="material-icons">settings</span>
+            <span>Config</span>
+        </div>
+    </nav>
+</div>
+
+<!-- FLOATING ACTION BUTTON -->
+<button class="fab interactive" onclick="openExpenseModal()">
+    <span class="material-icons">add</span>
+</button>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+    <span class="material-icons" id="toast-icon">check_circle</span>
+    <span id="toast-message">Success</span>
+</div>
+
+<!-- MODAL: BUDGET -->
+<div class="modal-overlay" id="budgetModal" onclick="closeModalOnOverlay(event, 'budgetModal')">
+    <div class="modal glass-card">
+        <h3 class="modal-title">Set Budget</h3>
+        <label class="form-label">Monthly Allocation</label>
+        <div class="input-group">
+            <span id="budget-currency-symbol" class="currency-prefix">Rs</span>
+            <input type="number" id="budget-input" class="form-input" placeholder="0.00">
+        </div>
+        <button class="btn btn-primary interactive" onclick="saveBudget()">Save Budget</button>
+    </div>
+</div>
+
+<!-- MODAL: EXPENSE -->
+<div class="modal-overlay" id="expense-modal" onclick="closeModalOnOverlay(event, 'expense-modal')">
+    <div class="modal glass-card modal-lg">
+        <h3 class="modal-title">Log Transaction</h3>
+        
+        <label class="form-label">Category</label>
+        <div class="category-grid" id="category-grid"></div>
+        <input type="hidden" id="expense-category" value="other">
+        
+        <label class="form-label mt-3">Amount</label>
+        <div class="input-group">
+            <span id="exp-currency-symbol" class="currency-prefix">Rs</span>
+            <input type="number" id="exp-amount" class="form-input" placeholder="0.00">
+        </div>
+
+        <label class="form-label mt-3">Date</label>
+        <input type="date" id="exp-date" class="form-input">
+        
+        <button class="btn btn-primary interactive mt-4" onclick="saveExpense()">Commit Transaction</button>
+    </div>
+</div>
+
+<!-- MODAL: CURRENCY -->
+<div class="modal-overlay" id="currencyModal" onclick="closeModalOnOverlay(event, 'currencyModal')">
+    <div class="modal glass-card">
+        <h3 class="modal-title">Select Currency</h3>
+        <div class="category-grid grid-3">
+            <button class="category-btn interactive" onclick="setCurrency('Rs','PKR')">Rs PKR</button>
+            <button class="category-btn interactive" onclick="setCurrency('$','USD')">$ USD</button>
+            <button class="category-btn interactive" onclick="setCurrency('€','EUR')">€ EUR</button>
+            <button class="category-btn interactive" onclick="setCurrency('£','GBP')">£ GBP</button>
+            <button class="category-btn interactive" onclick="setCurrency('₹','INR')">₹ INR</button>
+            <button class="category-btn interactive" onclick="setCurrency('¥','JPY')">¥ JPY</button>
+        </div>
+    </div>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>

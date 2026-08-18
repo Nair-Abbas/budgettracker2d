@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient (full bleed for maskable) -->
+    <linearGradient id="maskableBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#050811" />
+    </linearGradient>
+
+    <!-- Glowing Border Gradient -->
+    <linearGradient id="mBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.9" />
+    </linearGradient>
+
+    <!-- Accent Gradient for Primary Logo Symbol -->
+    <linearGradient id="mAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="40%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+
+    <!-- Gold Accent Gradient for Coin/Badge -->
+    <linearGradient id="mGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+
+    <filter id="mSubtleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Full Bleed Background Rect (Safe zone is center 400x400) -->
+  <rect width="512" height="512" fill="url(#maskableBgGrad)" />
+  
+  <!-- Subtle Ambient Glow Orbs -->
+  <circle cx="200" cy="200" r="120" fill="#6366f1" opacity="0.22" />
+  <circle cx="340" cy="340" r="120" fill="#38bdf8" opacity="0.16" />
+
+  <!-- Center Graphic scaled within the 80% Safe Zone (0.8 scale, centered at 256, 256) -->
+  <g transform="translate(256, 256) scale(0.82) translate(-256, -256)">
+    <g transform="translate(100, 116)">
+      <!-- Back Card / Glow Outline -->
+      <rect x="12" y="0" width="288" height="190" rx="32" fill="#1e293b" opacity="0.5" stroke="#6366f1" stroke-width="2" stroke-dasharray="6 6" />
+
+      <!-- Front Wallet Structure -->
+      <rect x="0" y="44" width="312" height="236" rx="36" fill="#0f172a" fill-opacity="0.9" stroke="url(#mBorderGrad)" stroke-width="4" filter="url(#mSubtleGlow)" />
+      
+      <!-- Top Geometric Trend Line / Horizon -->
+      <path d="M 30 130 Q 90 90, 156 120 T 282 80" fill="none" stroke="url(#mAccentGrad)" stroke-width="6" stroke-linecap="round" />
+      <circle cx="282" cy="80" r="6" fill="#38bdf8" filter="url(#mSubtleGlow)" />
+
+      <!-- Chart Growth Bars inside Wallet -->
+      <rect x="52" y="170" width="18" height="58" rx="6" fill="#38bdf8" opacity="0.85" />
+      <rect x="82" y="146" width="18" height="82" rx="6" fill="#6366f1" opacity="0.9" />
+      <rect x="112" y="124" width="18" height="104" rx="6" fill="url(#mAccentGrad)" />
+
+      <!-- Wallet Flap & Clasp -->
+      <path d="M 180 130 H 310 Q 312 130, 312 162 V 162 Q 312 194, 180 194 Z" fill="#1e293b" stroke="url(#mBorderGrad)" stroke-width="3" />
+      
+      <!-- Glowing Security Chip / Clasp -->
+      <circle cx="260" cy="162" r="14" fill="url(#mGoldGrad)" filter="url(#mSubtleGlow)" />
+      <circle cx="260" cy="162" r="6" fill="#ffffff" opacity="0.9" />
+      
+      <!-- Upward Growth Sparkle -->
+      <path d="M 230 70 L 234 82 L 246 86 L 234 90 L 230 102 L 226 90 L 214 86 L 226 82 Z" fill="#38bdf8" opacity="0.9" filter="url(#mSubtleGlow)" />
+    </g>
+  </g>
+</svg>

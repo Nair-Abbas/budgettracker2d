@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Dark Theme (Default) - Deep Obsidian / Midnight Fintech */
+    --bg-base: #090D16;
+    --bg-surface: #0E1626;
+    --bg-elevated: #141F36;
+    --bg-card: #111A2E;
+    --bg-inset: #0A111F;
+    --bg-hover: #1A2845;
+
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --text-subtle: #64748B;
+    --text-inverse: #090D16;
+
+    /* Primary Teal/Emerald Palette */
+    --primary: #00D1B2;
+    --primary-hover: #00B89C;
+    --primary-light: #20E3C7;
+    --primary-dim: rgba(0, 209, 178, 0.12);
+    --primary-glow: rgba(0, 209, 178, 0.35);
+
+    /* State Accents */
+    --danger: #F43F5E;
+    --danger-dim: rgba(244, 63, 94, 0.12);
+    --warning: #F59E0B;
+    --warning-dim: rgba(245, 158, 11, 0.12);
+    --success: #10B981;
+    --success-dim: rgba(16, 185, 129, 0.12);
+    --info: #38BDF8;
+    --info-dim: rgba(56, 189, 248, 0.12);
+
+    /* Crisp Boundary Borders */
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-default: rgba(255, 255, 255, 0.14);
+    --border-strong: rgba(255, 255, 255, 0.22);
+    --border-accent: rgba(0, 209, 178, 0.45);
+    --border-accent-strong: #00D1B2;
+    --border-danger: rgba(244, 63, 94, 0.4);
+
+    /* Shadows & Insets */
+    --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.4);
+    --card-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+    --sticky-bg: rgba(14, 22, 38, 0.92);
+  }
+
+  .light,
+  [data-theme='light'] {
+    /* Crisp Executive Light Theme */
+    --bg-base: #F1F5F9;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --bg-inset: #F1F5F9;
+    --bg-hover: #E2E8F0;
+
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --text-subtle: #94A3B8;
+    --text-inverse: #FFFFFF;
+
+    --primary: #00A88F;
+    --primary-hover: #008F7A;
+    --primary-light: #00D1B2;
+    --primary-dim: rgba(0, 168, 143, 0.1);
+    --primary-glow: rgba(0, 168, 143, 0.25);
+
+    --danger: #E11D48;
+    --danger-dim: rgba(225, 29, 72, 0.1);
+    --warning: #D97706;
+    --warning-dim: rgba(217, 119, 6, 0.1);
+    --success: #059669;
+    --success-dim: rgba(5, 150, 105, 0.1);
+    --info: #0284C7;
+    --info-dim: rgba(2, 132, 199, 0.1);
+
+    --border-subtle: #E2E8F0;
+    --border-default: #CBD5E1;
+    --border-strong: #94A3B8;
+    --border-accent: rgba(0, 168, 143, 0.4);
+    --border-accent-strong: #00A88F;
+    --border-danger: rgba(225, 29, 72, 0.35);
+
+    --card-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+    --card-inset: inset 0 1px 0 0 rgba(255, 255, 255, 1);
+    --sticky-bg: rgba(255, 255, 255, 0.95);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Ambient Grid Accent Background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(circle at 50% 0%, var(--primary-dim) 0%, transparent 60%),
+      linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  /* Crisp Boundary Containers */
+  .boundary-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-radius: 1.25rem;
+    box-shadow: var(--card-shadow), var(--card-inset);
+  }
+
+  .boundary-card-hover {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-radius: 1.25rem;
+    box-shadow: var(--card-shadow), var(--card-inset);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .boundary-card-hover:hover {
+    border-color: var(--border-accent);
+    box-shadow: var(--card-shadow), 0 0 16px var(--primary-dim);
+  }
+
+  .boundary-card-elevated {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: 1.25rem;
+    box-shadow: var(--card-shadow), var(--card-inset);
+  }
+
+  .boundary-box {
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.875rem;
+  }
+
+  .boundary-box-accent {
+    background-color: var(--primary-dim);
+    border: 1px solid var(--border-accent);
+    border-radius: 0.875rem;
+  }
+
+  .boundary-input {
+    background-color: var(--bg-inset);
+    border: 1px solid var(--border-default);
+    color: var(--text-main);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .boundary-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-dim);
+    outline: none;
+  }
+
+  .sticky-blur-header {
+    background-color: var(--sticky-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-default);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Animations */
+@keyframes slideDownHeader {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down-header {
+  animation: slideDownHeader 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Safe area padding for mobile bottom dock */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+}
